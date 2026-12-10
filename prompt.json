@@ -28,14 +28,14 @@
       "description": "Inside a directory tree with Cargo.toml: symbol and rustc version.",
       "sample": [
         {
-          "text": "{PR_RUST_SYMBOL}",
+          "text": "{PR_RUST_SYMBOL} ",
           "style": [
             "orange",
             "bold"
           ]
         },
         {
-          "text": " 1.82.0",
+          "text": "1.82.0",
           "style": [
             "orange",
             "bold"
