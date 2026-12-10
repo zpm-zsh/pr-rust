@@ -23,6 +23,12 @@ PR_RUST_SYMBOL=X
 run_hooks
 assert_match 'X 1\.82\.0$' "$(plain "$pr_rust")" 'PR_RUST_SYMBOL set after load is used'
 
+PR_RUST_SYMBOL='%'
+run_hooks
+assert_match '%' "$(plain "$pr_rust")" 'a literal % in the symbol is shown'
+assert_eq 0 "$(plain "$pr_rust" | grep -c '%{')" 'a literal % does not open a prompt escape'
+PR_RUST_SYMBOL=X
+
 cd "$tmp/empty"
 run_hooks
 assert_eq '' "$pr_rust" 'empty without Cargo.toml'
