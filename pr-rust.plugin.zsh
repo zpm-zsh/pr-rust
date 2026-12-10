@@ -6,6 +6,7 @@
 : ${PR_RUST_SYMBOL:=''}
 
 if (( $+functions[zpm] )); then
+  zpm load zpm-zsh/colors
   zpm load zpm-zsh/helpers
 fi
 
@@ -27,7 +28,7 @@ function _pr_rust() {
     _pr_rust_key=$key
   fi
 
-  pr_rust=" %{${c[orange]}${c[bold]}%}${PR_RUST_SYMBOL}%{${c[reset]}%} %{${c[orange]}${c[bold]}%}$_pr_rust_version%{${c[reset]}%}"
+  pr_rust=" %{${c[orange]}${c[bold]}%}${PR_RUST_SYMBOL//\%/%%}%{${c[reset]}%} %{${c[orange]}${c[bold]}%}$_pr_rust_version%{${c[reset]}%}"
 }
 
 autoload -Uz add-zsh-hook

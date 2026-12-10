@@ -8,6 +8,14 @@ Plugin creates a global variable with Rust information that can be displayed in 
 PROMPT='$pr_rust ...REST OF PROMPT'
 ```
 
+## Settings
+
+Set these before the prompt is drawn; they are read on every prompt.
+
+| Variable | Default | Description |
+|---|---|---|
+| `PR_RUST_SYMBOL` | `` | Symbol shown before the Rust version |
+
 ## Installation
 
 ### This plugin depends on [zsh-helpres](https://github.com/zpm-zsh/helpers) and [zsh-colors](https://github.com/zpm-zsh/colors)
