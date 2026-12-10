@@ -8,8 +8,6 @@ Plugin creates a global variable with Rust information that can be displayed in 
 PROMPT='$pr_rust ...REST OF PROMPT'
 ```
 
-This plugin made to be fast. It runs in background and update information only if need.
-
 ## Installation
 
 ### This plugin depends on [zsh-helpres](https://github.com/zpm-zsh/helpers) and [zsh-colors](https://github.com/zpm-zsh/colors)
