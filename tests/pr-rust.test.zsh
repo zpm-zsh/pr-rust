@@ -15,6 +15,7 @@ path=( "$tmp/bin" $path )
 
 cd "$tmp/proj"
 load_plugin pr-rust
+run_hooks
 
 assert_match '1\.82\.0$' "$(plain "$pr_rust")" 'version shown inside a Cargo project'
 
