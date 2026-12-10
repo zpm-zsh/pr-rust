@@ -1,0 +1,29 @@
+#!/usr/bin/env zsh
+source "${PROMPT_BUILDER:-$HOME/Projects/GitHub/zpm-zsh/prompt-builder}/ci/harness.zsh"
+
+load_plugin colors
+load_plugin helpers
+
+local tmp="$(mktemp -d)"
+trap 'command rm -rf "$tmp"' EXIT
+mkdir -p "$tmp/bin" "$tmp/proj" "$tmp/empty"
+print -r -- '#!/bin/sh
+echo "rustc 1.82.0 (f6e511eec 2024-10-15)"' >| "$tmp/bin/rustc"
+chmod +x "$tmp/bin/rustc"
+: >| "$tmp/proj/Cargo.toml"
+path=( "$tmp/bin" $path )
+
+cd "$tmp/proj"
+load_plugin pr-rust
+
+assert_match '1\.82\.0$' "$(plain "$pr_rust")" 'version shown inside a Cargo project'
+
+PR_RUST_SYMBOL=X
+run_hooks
+assert_match 'X 1\.82\.0$' "$(plain "$pr_rust")" 'PR_RUST_SYMBOL set after load is used'
+
+cd "$tmp/empty"
+run_hooks
+assert_eq '' "$pr_rust" 'empty without Cargo.toml'
+
+harness_finish

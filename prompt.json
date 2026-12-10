@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "plugin": "zpm-zsh/pr-rust",
+  "name": "Rust",
+  "description": "Rust toolchain version inside a Cargo project.",
+  "target": "segment",
+  "variable": "pr_rust",
+  "async": true,
+  "requires": {
+    "plugins": [
+      "zpm-zsh/colors",
+      "zpm-zsh/helpers"
+    ],
+    "commands": [
+      "rustc"
+    ]
+  },
+  "settings": {
+    "PR_RUST_SYMBOL": {
+      "type": "string",
+      "default": "",
+      "description": "Symbol shown before the Rust version."
+    }
+  },
+  "variants": [
+    {
+      "id": "version",
+      "description": "Inside a directory tree with Cargo.toml: symbol and rustc version.",
+      "sample": [
+        {
+          "text": " {PR_RUST_SYMBOL}",
+          "style": [
+            "orange",
+            "bold"
+          ]
+        },
+        {
+          "text": " 1.82.0",
+          "style": [
+            "orange",
+            "bold"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hidden",
+      "description": "No Cargo.toml in the directory tree, or rustc is not installed.",
+      "sample": []
+    }
+  ]
+}
