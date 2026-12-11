@@ -26,6 +26,9 @@
     {
       "id": "version",
       "description": "Inside a directory tree with Cargo.toml: symbol and rustc version.",
+      "when": {
+        "projects": "rust"
+      },
       "sample": [
         {
           "text": "{PR_RUST_SYMBOL} ",
